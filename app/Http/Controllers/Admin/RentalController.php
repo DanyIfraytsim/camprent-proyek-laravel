@@ -13,9 +13,9 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
-/**
- * KF-12 s.d. KF-16: proses pesanan, verifikasi pembayaran, pengembalian & denda.
- */
+
+
+
 class RentalController extends Controller
 {
     public function index(Request $request): View
@@ -49,7 +49,7 @@ class RentalController extends Controller
         ]);
     }
 
-    /** KF-12 & KF-14: setujui / tolak / tandai dipinjam. */
+    
     public function updateStatus(Request $request, Rental $rental): RedirectResponse
     {
         $allowed = array_map(fn (RentalStatus $s) => $s->value, $rental->status->nextOptions());
@@ -63,7 +63,7 @@ class RentalController extends Controller
 
         $next = RentalStatus::from($data['status']);
 
-        // Barang baru boleh keluar bila pembayaran sudah terverifikasi.
+        
         if ($next === RentalStatus::Dipinjam && $rental->payment_status !== PaymentStatus::Terverifikasi) {
             return back()->with('error', 'Verifikasi pembayaran dahulu sebelum menandai pesanan sebagai dipinjam.');
         }
@@ -76,7 +76,7 @@ class RentalController extends Controller
         return back()->with('success', 'Status pesanan menjadi: '.$next->label().'.');
     }
 
-    /** KF-13: verifikasi atau tolak bukti pembayaran. */
+    
     public function updatePayment(Request $request, Rental $rental): RedirectResponse
     {
         $data = $request->validate([
@@ -95,7 +95,7 @@ class RentalController extends Controller
         return back()->with('success', $verified ? 'Pembayaran terverifikasi.' : 'Bukti pembayaran ditolak. Pelanggan dapat mengunggah ulang.');
     }
 
-    /** KF-15 & KF-16: catat pengembalian, kondisi barang, dan hitung denda otomatis. */
+    
     public function processReturn(Request $request, Rental $rental): RedirectResponse
     {
         if ($rental->status !== RentalStatus::Dipinjam) {

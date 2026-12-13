@@ -17,7 +17,7 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-    /** KF-02: pendaftaran pelanggan. Peran SELALU customer, tidak diambil dari input. */
+    
     public function register(Request $request): RedirectResponse
     {
         $data = $request->validate([
@@ -46,7 +46,7 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    /** KF-03: login, lalu arahkan sesuai peran. */
+    
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
@@ -60,7 +60,7 @@ class AuthController extends Controller
                 ->withErrors(['email' => 'Email atau kata sandi tidak cocok.']);
         }
 
-        $request->session()->regenerate();   // cegah session fixation
+        $request->session()->regenerate();   
 
         $user = $request->user();
 

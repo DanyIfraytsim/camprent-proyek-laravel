@@ -13,7 +13,7 @@ class EquipmentSeeder extends Seeder
     {
         $cats = Category::pluck('id', 'slug');
 
-        // [kategori, nama, tarif/hari, stok, deskripsi, spesifikasi (satu per baris)]
+        
         $rows = [
             ['tenda', 'Tenda Dome Kapasitas 2', 35000, 6, 'Tenda ringan untuk dua orang, mudah dipasang sendiri.', "Kapasitas 2 orang\nDouble layer\nBerat 2,4 kg\nWaterproof 3000 mm"],
             ['tenda', 'Tenda Dome Kapasitas 4', 55000, 5, 'Ruang lega untuk empat orang dengan vestibule.', "Kapasitas 4 orang\nDouble layer\nBerat 3,8 kg\nWaterproof 3000 mm"],

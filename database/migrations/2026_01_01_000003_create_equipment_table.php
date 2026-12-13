@@ -14,8 +14,8 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->text('description')->nullable();
-            $table->text('specs')->nullable();          // satu spesifikasi per baris
-            $table->string('photo')->nullable();         // path di disk "public"
+            $table->text('specs')->nullable();          
+            $table->string('photo')->nullable();         
             $table->unsignedInteger('price_per_day');
             $table->unsignedInteger('stock')->default(0);
             $table->boolean('is_active')->default(true);

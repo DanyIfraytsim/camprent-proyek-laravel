@@ -61,7 +61,7 @@
         </div>
 
         <div class="space-y-6">
-            {{-- KF-13: verifikasi pembayaran --}}
+            
             <section class="gear-tag">
                 <div class="p-5 pr-12"><h2 class="text-base font-bold text-pine-900">Bukti pembayaran</h2></div>
                 <div class="tear-line"></div>
@@ -89,7 +89,7 @@
                 </div>
             </section>
 
-            {{-- KF-12 & KF-14: ubah status --}}
+            
             @if (count($rental->status->nextOptions()))
                 <section class="panel text-sm">
                     <h2 class="text-base font-bold text-pine-900">Ubah status</h2>
@@ -116,7 +116,7 @@
                 </section>
             @endif
 
-            {{-- KF-15 & KF-16: pengembalian dan denda --}}
+            
             @if ($rental->status === RentalStatus::Dipinjam)
                 <section class="panel text-sm">
                     <h2 class="text-base font-bold text-pine-900">Catat pengembalian</h2>

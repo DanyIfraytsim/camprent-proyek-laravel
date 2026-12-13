@@ -1,4 +1,4 @@
-{{-- MATERI 13: anonymous component. Dipakai di kedua layout. --}}
+
 <div class="mx-auto max-w-6xl space-y-3 px-4 pt-4 empty:hidden sm:px-0">
     @if (session('success'))
         <div data-flash="success" role="status" class="flex items-start justify-between gap-3 rounded-md border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">

@@ -11,7 +11,7 @@
                 <div class="gear-tag">
                     <div class="flex h-72 items-center justify-center bg-pine-50 sm:h-96">
                         @if ($equipment->photo_url)
-                            <img src="{{ $equipment->photo_url }}" alt="{{ $equipment->name }}" class="h-full w-full object-cover">
+                            <img src="{{ $equipment->photo_url }}" alt="{{ $equipment->name }}" class="h-full w-full object-contain">
                         @else
                             <x-gear-icon :name="$equipment->category?->slug ?? 'umum'" class="h-28 w-28 text-pine-400" />
                         @endif
@@ -34,28 +34,23 @@
             </div>
 
             <aside class="gear-tag h-fit lg:sticky lg:top-24"
-                   data-availability data-url="{{ route('api.availability') }}" data-equipment-id="{{ $equipment->id }}">
+                  >
                 <div class="p-5 pr-12 sm:p-6 sm:pr-14">
                     <p class="text-3xl font-extrabold text-signal-600">@rupiah($equipment->price_per_day)<span class="text-sm font-semibold text-pine-600"> per hari</span></p>
                     <p class="mt-1 text-sm text-pine-700">Stok total {{ $equipment->stock }} unit</p>
                 </div>
                 <div class="tear-line"></div>
                 <div class="space-y-4 p-5 sm:p-6">
-                    <h2 class="text-base font-bold text-pine-900">Cek ketersediaan</h2>
-                    <div class="grid gap-3 sm:grid-cols-2">
-                        <div>
-                            <label class="label" for="start">Mulai</label>
-                            <input id="start" type="date" class="input" data-start>
-                        </div>
-                        <div>
-                            <label class="label" for="end">Selesai</label>
-                            <input id="end" type="date" class="input" data-end>
-                        </div>
-                    </div>
-                    <p class="text-xs font-semibold text-pine-700" data-days aria-live="polite"></p>
-                    <div data-result aria-live="polite" class="min-h-6"></div>
+                    <h2 class="text-base font-bold text-pine-900">Periode sewa</h2>
+                    @if ($period)
+                        <p>{{ $period['start_date'] }} — {{ $period['end_date'] }}</p>
+                        <p class="font-semibold">{{ $available }} unit tersedia</p>
+                        <a class="underline" href="{{ route('catalog.index') }}">Ubah tanggal di katalog</a>
+                    @else
+                        <a class="btn btn-outline w-full" href="{{ route('catalog.index') }}">Pilih tanggal di katalog</a>
+                    @endif
 
-                    @if ($equipment->stock > 0)
+                    @if ($period && $available > 0)
                         @auth
                             @if (auth()->user()->isAdmin())
                                 <p class="text-sm text-pine-700">Akun admin tidak membuat pesanan.</p>
@@ -63,10 +58,10 @@
                                 <a href="{{ route('rentals.create', ['alat' => $equipment->slug]) }}" class="btn btn-primary w-full">Sewa alat ini</a>
                             @endif
                         @else
-                            <a href="{{ route('login') }}" class="btn btn-primary w-full">Masuk untuk menyewa</a>
+                            <a href="{{ route('rentals.create', ['alat' => $equipment->slug]) }}" class="btn btn-primary w-full">Masuk untuk menyewa</a>
                             <p class="text-center text-xs text-pine-600">Belum punya akun? <a class="font-semibold underline" href="{{ route('register') }}">Daftar</a></p>
                         @endauth
-                    @else
+                    @elseif ($period)
                         <p class="text-sm font-semibold text-rose-700">Stok alat ini sedang kosong.</p>
                     @endif
                 </div>

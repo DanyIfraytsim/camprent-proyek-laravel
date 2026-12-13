@@ -6,10 +6,10 @@ use App\Enums\RentalStatus;
 use App\Models\Equipment;
 use App\Models\RentalItem;
 
-/**
- * KF-05: cek ketersediaan berdasarkan tanggal mulai & selesai.
- * Dua rentang tanggal bertabrakan bila: mulai_A <= selesai_B DAN selesai_A >= mulai_B.
- */
+
+
+
+
 final class AvailabilityService
 {
     public function reserved(int $equipmentId, string $start, string $end): int

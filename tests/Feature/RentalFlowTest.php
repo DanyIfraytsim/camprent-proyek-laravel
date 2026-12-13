@@ -15,11 +15,11 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-/**
- * Menguji alur utama pada laporan: akses per peran, pemesanan, stok,
- * unggah bukti, verifikasi, pengembalian, dan denda.
- * Jalankan:  php artisan test
- */
+
+
+
+
+
 class RentalFlowTest extends TestCase
 {
     use RefreshDatabase;
@@ -28,7 +28,7 @@ class RentalFlowTest extends TestCase
     {
         parent::setUp();
 
-        // Test tidak membutuhkan hasil build Vite (npm run build).
+        
         $this->withoutVite();
     }
 
@@ -86,7 +86,7 @@ class RentalFlowTest extends TestCase
         $this->post('/daftar', [
             'name' => 'Rani', 'email' => 'rani@example.test', 'phone' => '081234567890',
             'password' => 'rahasia123', 'password_confirmation' => 'rahasia123',
-            'role' => 'admin',   // dicoba disusupkan, harus diabaikan
+            'role' => 'admin',   
         ])->assertRedirect(route('rentals.index'));
 
         $this->assertSame(Role::Customer, User::where('email', 'rani@example.test')->first()->role);
@@ -155,10 +155,10 @@ class RentalFlowTest extends TestCase
         $this->assertSame(PaymentStatus::MenungguVerifikasi, $rental->payment_status);
         Storage::disk('local')->assertExists($rental->payment_proof);
 
-        // pelanggan lain tidak boleh melihat bukti atau pesanan ini
+        
         $this->actingAs($this->customer())->get(route('rentals.proof', $rental))->assertForbidden();
         $this->actingAs($this->customer())->get(route('rentals.show', $rental))->assertForbidden();
-        // admin boleh
+        
         $this->actingAs($this->admin())->get(route('rentals.proof', $rental))->assertOk();
     }
 

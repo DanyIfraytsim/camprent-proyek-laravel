@@ -5,18 +5,18 @@ namespace App\Services;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 
-/**
- * MATERI 8 - PHP (OOP): logika hitung biaya dipisah dari controller
- * agar mudah diuji. Rumus mengikuti laporan (KF-06 dan KF-16):
- *
- *   total = tarif per hari x jumlah unit x durasi (hari)
- *   denda = hari terlambat x tarif denda harian
- */
+
+
+
+
+
+
+
 final class RentalCalculator
 {
     private const DAY = 86400;
 
-    /** Durasi sewa inklusif: 5 s.d. 7 Desember = 3 hari. */
+    
     public static function days(CarbonInterface|string $start, CarbonInterface|string $end): int
     {
         $s = Carbon::parse($start)->startOfDay();
@@ -30,7 +30,7 @@ final class RentalCalculator
         return $pricePerDay * $quantity * $days;
     }
 
-    /** Hari keterlambatan; 0 bila dikembalikan tepat waktu atau lebih awal. */
+    
     public static function lateDays(CarbonInterface|string $end, CarbonInterface|string $returned): int
     {
         $e = Carbon::parse($end)->startOfDay();

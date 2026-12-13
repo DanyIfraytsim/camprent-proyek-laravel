@@ -8,12 +8,12 @@ use App\Services\RentalCalculator;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/**
- * MATERI 5 (sisi server): endpoint JSON yang dipanggil JavaScript lewat fetch().
- *
- *   GET /api/ketersediaan?start_date=...&end_date=...                  -> semua alat aktif
- *   GET /api/ketersediaan?start_date=...&end_date=...&equipment_id=3   -> satu alat
- */
+
+
+
+
+
+
 class AvailabilityController extends Controller
 {
     public function __invoke(Request $request, AvailabilityService $availability): JsonResponse

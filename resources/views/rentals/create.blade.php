@@ -1,7 +1,7 @@
 <x-layouts.app title="Buat pesanan">
     <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
         <h1 class="text-3xl font-extrabold text-pine-900">Buat pesanan sewa</h1>
-        <p class="mt-1 text-pine-700">Pilih tanggal dulu, lalu tambahkan alat. Stok dicek otomatis untuk tiap alat.</p>
+        <p class="mt-1 text-pine-700">Periode mengikuti pilihan tanggal di katalog. Stok dicek otomatis untuk tiap alat.</p>
 
         <form id="rental-form" method="POST" action="{{ route('rentals.store') }}"
               data-availability-url="{{ route('api.availability') }}"
@@ -15,16 +15,16 @@
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
                             <label class="label" for="start_date">Tanggal mulai</label>
-                            <input id="start_date" type="date" name="start_date" value="{{ old('start_date') }}" required class="input @error('start_date') input-error @enderror">
+                            <input id="start_date" type="date" name="start_date" value="{{ $period['start_date'] }}" readonly required class="input @error('start_date') input-error @enderror">
                             @error('start_date') <p class="field-error">{{ $message }}</p> @enderror
                         </div>
                         <div>
                             <label class="label" for="end_date">Tanggal selesai</label>
-                            <input id="end_date" type="date" name="end_date" value="{{ old('end_date') }}" required class="input @error('end_date') input-error @enderror">
+                            <input id="end_date" type="date" name="end_date" value="{{ $period['end_date'] }}" readonly required class="input @error('end_date') input-error @enderror">
                             @error('end_date') <p class="field-error">{{ $message }}</p> @enderror
                         </div>
                     </div>
-                    <p class="hint">Tanggal mulai dan selesai sama-sama dihitung sebagai hari sewa.</p>
+                    <a class="text-sm underline" href="{{ route('catalog.index') }}">Ubah tanggal di katalog</a><p class="hint">Tanggal mulai dan selesai sama-sama dihitung sebagai hari sewa.</p>
                 </section>
 
                 <section class="panel">
@@ -64,11 +64,11 @@
         </form>
     </div>
 
-    {{-- Data untuk JavaScript: JSON di dalam <script type="application/json"> aman dari XSS lewat @json --}}
+    
     <script type="application/json" id="equipment-data">@json($equipment)</script>
     <script type="application/json" id="initial-items">@json($initialItems)</script>
 
-    {{-- Cetakan satu baris alat; JavaScript menggandakannya lewat <template> (materi 5) --}}
+    
     <template id="item-row-template">
         <div data-row class="rounded-lg border border-pine-100 bg-pine-50/60 p-4">
             <div class="grid gap-3 sm:grid-cols-[1fr_9rem]">

@@ -9,12 +9,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * MATERI 13 - Eloquent ORM: relasi, scope, accessor, route key binding.
- */
+
+
+
 class Equipment extends Model
 {
-    // "equipment" tidak punya bentuk jamak di Laravel, nama tabel ditulis eksplisit
+    
     protected $table = 'equipment';
 
     protected $fillable = [
@@ -31,7 +31,7 @@ class Equipment extends Model
         ];
     }
 
-    /** URL /katalog/{slug} memakai slug, bukan id. */
+    
     public function getRouteKeyName(): string
     {
         return 'slug';
@@ -47,7 +47,7 @@ class Equipment extends Model
         return $this->hasMany(RentalItem::class);
     }
 
-    // ---- Query scopes (KF-04: cari & saring) ----
+    
 
     public function scopeActive(Builder $query): Builder
     {
@@ -64,14 +64,18 @@ class Equipment extends Model
         return $query->when($slug, fn (Builder $q) => $q->whereHas('category', fn ($c) => $c->where('slug', $slug)));
     }
 
-    // ---- Accessor ----
+    
 
     protected function photoUrl(): Attribute
     {
-        return Attribute::get(fn () => $this->photo ? Storage::disk('public')->url($this->photo) : null);
+        return Attribute::get(function () {
+            if ($this->photo) return Storage::disk('public')->url($this->photo);
+            $path = 'images/equipment/'.$this->slug.'.webp';
+            return is_file(public_path($path)) ? asset($path) : null;
+        });
     }
 
-    /** Spesifikasi satu baris per item -> array untuk ditampilkan sebagai daftar. */
+    
     protected function specList(): Attribute
     {
         return Attribute::get(fn () => array_values(array_filter(

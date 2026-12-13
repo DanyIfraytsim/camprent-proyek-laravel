@@ -1,9 +1,16 @@
 <x-layouts.app title="Katalog peralatan">
     <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <h1 class="text-3xl font-extrabold text-pine-900">Katalog peralatan</h1>
-        <p class="mt-1 text-pine-700">Tarif per hari dan stok total. Stok pada tanggal tertentu bisa dicek di halaman detail.</p>
+        <p class="mt-1 text-pine-700">Pilih periode sewa sekali. Tanggal yang sama digunakan hingga pemesanan.</p>
 
-        {{-- KF-04: cari berdasarkan nama dan saring berdasarkan kategori --}}
+        <form method="GET" action="{{ route('catalog.index') }}" class="panel mt-6 grid gap-3 sm:grid-cols-3">
+            <input type="hidden" name="q" value="{{ $q }}">
+            <input type="hidden" name="kategori" value="{{ $activeCategory }}">
+            <div><label class="label" for="start_date">Tanggal mulai</label><input class="input" type="date" id="start_date" name="start_date" min="{{ now()->toDateString() }}" value="{{ old('start_date', $period['start_date'] ?? '') }}" required>@error('start_date')<p class="field-error">{{ $message }}</p>@enderror</div>
+            <div><label class="label" for="end_date">Tanggal selesai</label><input class="input" type="date" id="end_date" name="end_date" min="{{ now()->toDateString() }}" value="{{ old('end_date', $period['end_date'] ?? '') }}" required>@error('end_date')<p class="field-error">{{ $message }}</p>@enderror</div>
+            <button class="btn btn-primary self-end">Terapkan tanggal sewa</button>
+        </form>
+        
         <form method="GET" action="{{ route('catalog.index') }}" class="mt-6 grid gap-3 sm:grid-cols-[1fr_14rem_auto]">
             <div>
                 <label for="q" class="sr-only">Cari nama alat</label>

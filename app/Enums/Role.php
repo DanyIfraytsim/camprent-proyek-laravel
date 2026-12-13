@@ -2,9 +2,9 @@
 
 namespace App\Enums;
 
-/**
- * MATERI 8 - PHP: backed enum (PHP 8.1+) untuk peran pengguna.
- */
+
+
+
 enum Role: string
 {
     case Admin = 'admin';

@@ -2,10 +2,10 @@
 
 namespace App\Enums;
 
-/**
- * MATERI 8 - PHP: enum dengan method (match expression, static method).
- * Status pesanan sesuai KF-14 pada laporan.
- */
+
+
+
+
 enum RentalStatus: string
 {
     case MenungguKonfirmasi = 'menunggu_konfirmasi';
@@ -25,7 +25,7 @@ enum RentalStatus: string
         };
     }
 
-    /** Kelas Tailwind ditulis utuh agar terdeteksi oleh scanner Tailwind. */
+    
     public function badge(): string
     {
         return match ($this) {
@@ -37,29 +37,29 @@ enum RentalStatus: string
         };
     }
 
-    /**
-     * Status yang masih "menahan" stok pada rentang tanggal tertentu.
-     * Pesanan yang ditolak atau selesai tidak lagi menahan stok.
-     *
-     * @return list<self>
-     */
+    
+
+
+
+
+
     public static function blocking(): array
     {
         return [self::MenungguKonfirmasi, self::Disetujui, self::Dipinjam];
     }
 
-    /** @return list<string> */
+    
     public static function blockingValues(): array
     {
         return array_map(fn (self $s) => $s->value, self::blocking());
     }
 
-    /**
-     * Transisi yang boleh dilakukan admin lewat form status.
-     * Peralihan ke "selesai" hanya lewat form pengembalian (KF-15).
-     *
-     * @return list<self>
-     */
+    
+
+
+
+
+
     public function nextOptions(): array
     {
         return match ($this) {

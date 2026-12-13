@@ -11,9 +11,9 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\View\View;
 
-/**
- * KF-11: kelola peralatan (nama, deskripsi, foto, tarif) dan perbarui stok.
- */
+
+
+
 class EquipmentController extends Controller
 {
     public function index(Request $request): View
@@ -75,7 +75,7 @@ class EquipmentController extends Controller
 
     public function destroy(Equipment $equipment): RedirectResponse
     {
-        // Riwayat pesanan harus tetap utuh: alat yang pernah disewa hanya dinonaktifkan.
+        
         if ($equipment->rentalItems()->exists()) {
             $equipment->update(['is_active' => false]);
 
@@ -103,7 +103,7 @@ class EquipmentController extends Controller
         ]);
 
         $data['is_active'] = $request->boolean('is_active');
-        unset($data['photo']);   // berkas diproses terpisah, bukan diisi massal
+        unset($data['photo']);   
 
         return $data;
     }

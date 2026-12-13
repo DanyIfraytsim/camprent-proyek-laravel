@@ -18,12 +18,12 @@ use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Sisi pelanggan: KF-05 s.d. KF-08.
- */
+
+
+
 class RentalController extends Controller
 {
-    /** KF-08: riwayat penyewaan. */
+    
     public function index(Request $request): View
     {
         $rentals = $request->user()->rentals()
@@ -34,9 +34,13 @@ class RentalController extends Controller
         return view('rentals.index', ['rentals' => $rentals]);
     }
 
-    /** Form pemesanan. ?alat=slug akan memilih alat itu sebagai baris pertama. */
-    public function create(Request $request): View
+    
+    public function create(Request $request): View|RedirectResponse
     {
+        $period = $request->session()->get('rental_period');
+        if (!$period || $period['start_date'] < now()->toDateString()) {
+            return redirect()->route('catalog.index')->with('error', 'Pilih tanggal sewa terlebih dahulu.');
+        }
         $equipment = Equipment::active()->where('stock', '>', 0)->with('category:id,name,slug')->orderBy('name')->get();
 
         $preselected = [];
@@ -47,6 +51,7 @@ class RentalController extends Controller
         }
 
         return view('rentals.create', [
+            'period' => $period,
             'equipment' => $equipment->map(fn ($e) => [
                 'id' => $e->id,
                 'name' => $e->name,
@@ -59,13 +64,16 @@ class RentalController extends Controller
         ]);
     }
 
-    /**
-     * KF-06: buat pesanan. Total dihitung ULANG di server (angka dari browser tidak dipercaya).
-     * Stok dikunci di dalam transaksi supaya dua pesanan serentak tidak bisa
-     * mengambil unit terakhir yang sama.
-     */
+    
+
+
+
+
     public function store(Request $request, AvailabilityService $availability): RedirectResponse
     {
+        $period = $request->session()->get('rental_period');
+        if (!$period || $period['start_date'] < now()->toDateString()) return redirect()->route('catalog.index');
+        $request->merge($period);
         $data = $request->validate([
             'start_date' => ['required', 'date', 'after_or_equal:today'],
             'end_date' => ['required', 'date', 'after_or_equal:start_date'],
@@ -141,7 +149,7 @@ class RentalController extends Controller
         ]);
     }
 
-    /** KF-07: unggah bukti transfer. Disimpan di disk privat, bukan folder publik. */
+    
     public function uploadProof(Request $request, Rental $rental): RedirectResponse
     {
         Gate::authorize('uploadProof', $rental);
@@ -157,7 +165,7 @@ class RentalController extends Controller
             Storage::disk('local')->delete($rental->payment_proof);
         }
 
-        // nama berkas diacak oleh Laravel, ekstensi ditentukan dari isi berkas
+        
         $path = $request->file('proof')->store('payment-proofs', 'local');
 
         $rental->update([
@@ -168,7 +176,7 @@ class RentalController extends Controller
         return back()->with('success', 'Bukti pembayaran terkirim. Admin akan memeriksanya.');
     }
 
-    /** Menampilkan bukti transfer hanya untuk pemilik pesanan atau admin. */
+    
     public function proof(Rental $rental): Response
     {
         Gate::authorize('view', $rental);

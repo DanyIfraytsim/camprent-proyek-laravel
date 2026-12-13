@@ -15,7 +15,7 @@ class ProfileController extends Controller
         return view('profile.edit', ['user' => $request->user()]);
     }
 
-    /** KF-09: lihat dan perbarui profil. Kata sandi hanya diganti bila diisi. */
+    
     public function update(Request $request): RedirectResponse
     {
         $user = $request->user();

@@ -7,10 +7,10 @@ use App\Enums\RentalStatus;
 use App\Models\Rental;
 use App\Models\User;
 
-/**
- * Otorisasi tingkat data: pelanggan hanya boleh mengakses pesanannya sendiri.
- * Policy ditemukan otomatis oleh Laravel (Rental -> RentalPolicy).
- */
+
+
+
+
 class RentalPolicy
 {
     public function view(User $user, Rental $rental): bool

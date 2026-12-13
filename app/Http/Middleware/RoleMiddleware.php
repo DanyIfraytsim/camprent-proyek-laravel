@@ -6,10 +6,10 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * MATERI 11 - Middleware: pembatas akses berdasarkan peran (otorisasi).
- * Pemakaian: ->middleware('role:admin')  atau  ->middleware('role:customer')
- */
+
+
+
+
 class RoleMiddleware
 {
     public function handle(Request $request, Closure $next, string ...$roles): Response

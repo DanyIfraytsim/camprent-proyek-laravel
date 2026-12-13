@@ -10,9 +10,9 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
-/**
- * KF-10: CRUD kategori. Resource controller, rute dibuat dengan Route::resource.
- */
+
+
+
 class CategoryController extends Controller
 {
     public function index(): View

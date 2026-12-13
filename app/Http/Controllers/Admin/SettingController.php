@@ -8,7 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** KF-16: tarif denda harian dan rekening tujuan transfer. */
+
 class SettingController extends Controller
 {
     public function edit(): View

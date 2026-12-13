@@ -1,7 +1,4 @@
-{{--
-  MATERI 6 - Slicing website: halaman ini dipotong menjadi bagian-bagian terpisah
-  (hero, kategori, unggulan, cara sewa, FAQ, ajakan). Tiap bagian = satu <section>.
---}}
+
 <x-layouts.app>
 @php
     $steps = [
@@ -18,7 +15,7 @@
                 ['Bisakah stok berubah setelah saya memesan?', 'Pesanan yang menunggu konfirmasi, disetujui, atau sedang dipinjam menahan stok pada tanggalnya. Pesanan yang ditolak melepas stok kembali.'],
     ];
 @endphp
-    {{-- ===== Hero: pengecek stok adalah elemen utama ===== --}}
+    
     <section class="contour text-white">
         <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.1fr_1fr]">
             <div>
@@ -37,32 +34,15 @@
                 <p class="mt-8 text-sm text-pine-200">{{ $equipmentCount }} jenis peralatan di {{ $categories->count() }} kategori. Pembayaran lewat transfer, dicek langsung oleh admin.</p>
             </div>
 
-            <div class="gear-tag text-ink shadow-xl"
-                 data-availability data-url="{{ route('api.availability') }}" data-limit="6">
-                <div class="p-5 pr-12 sm:p-6 sm:pr-14">
-                    <h2 class="text-lg font-bold text-pine-900">Cek stok untuk tanggal sewa</h2>
-                    <p class="mt-1 text-sm text-pine-700">Hasil diambil dari data pesanan yang sedang berjalan.</p>
-                </div>
-                <div class="tear-line"></div>
-                <div class="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
-                    <div>
-                        <label class="label" for="hero-start">Mulai</label>
-                        <input id="hero-start" type="date" class="input" data-start>
-                    </div>
-                    <div>
-                        <label class="label" for="hero-end">Selesai</label>
-                        <input id="hero-end" type="date" class="input" data-end>
-                    </div>
-                    <p class="text-xs font-semibold text-pine-700 sm:col-span-2" data-days aria-live="polite"></p>
-                </div>
-                <div class="min-h-24 border-t border-pine-100 px-5 py-3 sm:px-6" data-result aria-live="polite">
-                    <p class="py-3 text-sm text-pine-700">Pilih tanggal mulai dan selesai untuk melihat stok.</p>
-                </div>
+            <div class="gear-tag text-ink shadow-xl p-6">
+                <h2 class="text-lg font-bold text-pine-900">Pilih periode sewa di katalog</h2>
+                <p class="mt-3 text-pine-700">Lihat ketersediaan seluruh peralatan untuk tanggal yang sama.</p>
+                <a href="{{ route('catalog.index') }}" class="btn btn-primary mt-5">Pilih tanggal sewa</a>
             </div>
         </div>
     </section>
 
-    {{-- ===== Kategori ===== --}}
+    
     <section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
         <h2 class="text-2xl font-extrabold text-pine-900 sm:text-3xl">Cari berdasarkan kebutuhan</h2>
         <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
@@ -79,7 +59,7 @@
         </div>
     </section>
 
-    {{-- ===== Stok terbanyak ===== --}}
+    
     <section class="mx-auto max-w-6xl px-4 pt-14 sm:px-6">
         <div class="flex items-end justify-between gap-4">
             <h2 class="text-2xl font-extrabold text-pine-900 sm:text-3xl">Paling banyak tersedia</h2>
@@ -94,7 +74,7 @@
         </div>
     </section>
 
-    {{-- ===== Cara sewa: ini urutan langkah sungguhan, jadi diberi nomor ===== --}}
+    
     <section id="cara-sewa" class="mx-auto max-w-6xl scroll-mt-20 px-4 pt-16 sm:px-6">
         <h2 class="text-2xl font-extrabold text-pine-900 sm:text-3xl">Dari memilih sampai mengembalikan</h2>
         <ol class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -108,7 +88,7 @@
         </ol>
     </section>
 
-    {{-- ===== FAQ (aksordeon dikendalikan JavaScript) ===== --}}
+    
     <section id="faq" class="mx-auto max-w-3xl scroll-mt-20 px-4 pt-16 sm:px-6">
         <h2 class="text-2xl font-extrabold text-pine-900 sm:text-3xl">Pertanyaan yang sering muncul</h2>
         <div class="mt-6 divide-y divide-pine-100 rounded-lg border border-pine-100 bg-white" data-accordion>
@@ -129,7 +109,7 @@
         </div>
     </section>
 
-    {{-- ===== Ajakan ===== --}}
+    
     <section class="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
         <div class="contour flex flex-col items-start justify-between gap-6 rounded-xl px-6 py-10 text-white sm:flex-row sm:items-center sm:px-10">
             <div>

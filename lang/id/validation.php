@@ -1,9 +1,9 @@
 <?php
 
-/*
- | Terjemahan pesan validasi (bahasa Indonesia). Kunci yang tidak ada di sini
- | otomatis memakai bahasa cadangan (en), jadi file ini cukup memuat yang dipakai aplikasi.
- */
+
+
+
+
 return [
     'accepted' => ':attribute harus disetujui.',
     'array' => ':attribute harus berupa daftar.',

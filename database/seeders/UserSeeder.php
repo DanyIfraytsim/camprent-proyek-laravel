@@ -10,7 +10,7 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        // Akun demo. GANTI kata sandi ini bila aplikasi dipakai di luar kebutuhan tugas.
+        
         User::updateOrCreate(['email' => 'admin@camprent.test'], [
             'name' => 'Admin CampRent',
             'phone' => '081234567890',

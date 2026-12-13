@@ -53,13 +53,13 @@ class Rental extends Model
         return $code;
     }
 
-    /** Sedang dipinjam dan sudah lewat tanggal selesai. */
+    
     public function isOverdue(): bool
     {
         return $this->status === RentalStatus::Dipinjam && today()->gt($this->end_date);
     }
 
-    /** Perkiraan hari terlambat sampai hari ini (untuk peringatan admin). */
+    
     public function currentLateDays(): int
     {
         return $this->isOverdue() ? RentalCalculator::lateDays($this->end_date, today()) : 0;

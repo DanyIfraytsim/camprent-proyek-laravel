@@ -10,9 +10,9 @@ use App\Models\User;
 use App\Services\RentalCalculator;
 use Illuminate\Database\Seeder;
 
-/**
- * Pesanan contoh agar dashboard dan laporan admin tidak kosong saat demo.
- */
+
+
+
 class RentalSeeder extends Seeder
 {
     public function run(): void
@@ -20,17 +20,17 @@ class RentalSeeder extends Seeder
         $budi = User::where('email', 'budi@camprent.test')->first();
         $sari = User::where('email', 'sari@camprent.test')->first();
 
-        // 1. Sudah selesai, terlambat 2 hari (denda 2 x 25.000)
+        
         $this->make($budi, '-14 days', '-11 days', RentalStatus::Selesai, PaymentStatus::Terverifikasi, [
             ['tenda-dome-kapasitas-2', 1], ['sleeping-bag-polar', 2], ['matras-gulung', 2],
         ], ['returned_at' => now()->subDays(9)->toDateString(), 'return_condition' => 'baik', 'late_days' => 2, 'fine_amount' => 50000]);
 
-        // 2. Sedang dipinjam, lewat tanggal selesai (muncul sebagai terlambat)
+        
         $this->make($sari, '-5 days', '-1 day', RentalStatus::Dipinjam, PaymentStatus::Terverifikasi, [
             ['carrier-60-liter', 2], ['kompor-portable', 1],
         ]);
 
-        // 3. Menunggu konfirmasi, bukti transfer belum diunggah
+        
         $this->make($budi, '+3 days', '+5 days', RentalStatus::MenungguKonfirmasi, PaymentStatus::BelumBayar, [
             ['tenda-dome-kapasitas-4', 1], ['headlamp', 3],
         ]);

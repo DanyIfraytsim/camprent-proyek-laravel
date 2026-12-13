@@ -1,5 +1,5 @@
 @props(['name' => 'umum'])
-{{-- Ikon garis sederhana per kategori; dipakai sebagai pengganti foto bila belum ada foto. --}}
+
 <svg {{ $attributes->merge(['class' => 'h-6 w-6']) }} viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     @switch($name)
         @case('tenda')

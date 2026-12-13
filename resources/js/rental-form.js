@@ -1,11 +1,4 @@
-/*
- | MATERI 5 - JavaScript lanjutan pada form pemesanan (KF-05 & KF-06)
- |  - DOM dinamis      : baris alat ditambah/dihapus dari <template>
- |  - Asynchronous JS  : cek stok tiap baris ke server dengan fetch + async/await
- |  - Web Storage      : draf form disimpan di localStorage (try/catch, boleh kosong)
- |
- | Total di layar hanya PRATINJAU. Server menghitung ulang saat pesanan disimpan.
- */
+
 import { debounce, getJSON, rentalDays, rupiah, todayISO } from './format';
 
 const form = document.querySelector('#rental-form');
@@ -33,7 +26,6 @@ if (form) {
     startEl.min = todayISO();
     endEl.min = todayISO();
 
-    // ---------- Draf localStorage ----------
     const saveDraft = () => {
         try {
             const items = [...rowsBox.querySelectorAll('[data-row]')].map((r) => ({
@@ -41,14 +33,13 @@ if (form) {
                 quantity: r.querySelector('[data-qty]').value,
             }));
             localStorage.setItem(DRAFT_KEY, JSON.stringify({ start: startEl.value, end: endEl.value, items }));
-        } catch { /* storage dinonaktifkan: abaikan */ }
+        } catch {  }
     };
     const loadDraft = () => {
         try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch { return null; }
     };
-    const clearDraft = () => { try { localStorage.removeItem(DRAFT_KEY); } catch { /* abaikan */ } };
+    const clearDraft = () => { try { localStorage.removeItem(DRAFT_KEY); } catch {  } };
 
-    // ---------- Pratinjau total ----------
     const recalc = () => {
         const days = rentalDays(startEl.value, endEl.value);
         let total = 0;
@@ -72,7 +63,6 @@ if (form) {
         saveDraft();
     };
 
-    // ---------- Cek stok per baris (async) ----------
     const tokens = new WeakMap();
     const checkRow = async (row) => {
         const info = row.querySelector('[data-stock-info]');
@@ -118,7 +108,6 @@ if (form) {
     const checkAllRows = () => rowsBox.querySelectorAll('[data-row]').forEach(checkRow);
     const checkAllDebounced = debounce(checkAllRows, 300);
 
-    // ---------- Tambah / hapus baris (DOM dinamis) ----------
     const addRow = (item = {}, focus = false) => {
         const i = nextIndex++;
         const row = template.content.firstElementChild.cloneNode(true);
@@ -128,7 +117,6 @@ if (form) {
         select.name = `items[${i}][equipment_id]`;
         qty.name = `items[${i}][quantity]`;
 
-        // isi pilihan alat, dikelompokkan per kategori
         const groups = new Map();
         catalog.forEach((e) => {
             if (!groups.has(e.category)) {
@@ -177,8 +165,7 @@ if (form) {
     endEl.addEventListener('change', checkAllDebounced);
     form.addEventListener('submit', clearDraft);
 
-    // ---------- Inisialisasi ----------
-    // Prioritas: input lama dari server (validasi gagal) > pilihan dari URL > draf tersimpan > baris kosong
+
     let seed = initialItems;
     if (!hasServerState && initialItems.length === 0) {
         const draft = loadDraft();

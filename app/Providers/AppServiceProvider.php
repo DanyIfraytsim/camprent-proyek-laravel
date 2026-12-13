@@ -10,12 +10,12 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        
     }
 
     public function boot(): void
     {
-        // MATERI 13 - Blade: directive kustom  @rupiah($angka)
+        
         Blade::directive('rupiah', fn (string $expression) => "<?php echo \\".Money::class."::format({$expression}); ?>");
     }
 }

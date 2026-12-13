@@ -1,9 +1,4 @@
-/*
- | MATERI 5 - JavaScript lanjutan: DOM dinamis + asynchronous JavaScript (fetch, async/await)
- |
- | Dipakai di hero beranda dan halaman detail alat.
- | Markup: <div data-availability data-url="..." data-equipment-id="3"> ... </div>
- */
+
 import { debounce, getJSON, rentalDays, rupiah, todayISO } from './format';
 
 document.querySelectorAll('[data-availability]').forEach((root) => {
@@ -26,7 +21,6 @@ document.querySelectorAll('[data-availability]').forEach((root) => {
         out.append(p);
     };
 
-    // Elemen dibuat dengan createElement + textContent (bukan innerHTML) agar aman dari XSS
     const row = (item) => {
         const li = document.createElement('li');
         li.className = 'tag-drop flex items-center justify-between gap-3 py-2.5';
@@ -83,7 +77,6 @@ document.querySelectorAll('[data-availability]').forEach((root) => {
                 return;
             }
 
-            // Urutkan: yang tersedia dulu, ambil beberapa teratas
             const items = data.items.sort((a, b) => b.available - a.available).slice(0, limit);
             const ul = document.createElement('ul');
             ul.className = 'divide-y divide-pine-100';

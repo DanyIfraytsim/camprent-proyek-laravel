@@ -11,7 +11,7 @@ use Illuminate\Support\Carbon;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use Illuminate\View\View;
 
-/** KF-17: laporan penyewaan dan rekapitulasi transaksi, dengan ekspor CSV. */
+
 class ReportController extends Controller
 {
     public function index(Request $request): View|StreamedResponse

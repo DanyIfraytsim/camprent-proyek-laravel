@@ -68,7 +68,7 @@
                 @endif
             </div>
 
-            {{-- Panel pembayaran (KF-07) --}}
+            
             <aside class="gear-tag h-fit">
                 <div class="p-5 pr-12">
                     <h2 class="text-lg font-bold text-pine-900">Pembayaran</h2>
